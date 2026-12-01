@@ -17,7 +17,7 @@ model for 128 sampled futures from the same state and count how many fall.
 *The simulator behind the data: our model-based Go2 controller in MuJoCo, then training
 episodes on flat, rough, sloped and stair terrain with random pushes.*
 
-Draft paper: [`paper/main.pdf`](paper/main.pdf). Full videos (MP4, open to download):
+Full videos (MP4, open to download):
 [controller demo](media/controller_demo.mp4), [dataset episodes](media/dataset_episodes.mp4),
 [a simulated pilot episode](media/world_ep_100207.mp4).
 
