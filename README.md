@@ -12,9 +12,14 @@ hit it. At each test state we fork the simulator (physics and controller state) 
 so we know the true probability that the robot falls in the next 2 s. Then we ask each world
 model for 128 sampled futures from the same state and count how many fall.
 
-Draft paper: [`paper/main.pdf`](paper/main.pdf). Videos:
+![The model-based controller walking until it falls, then training episodes on varied terrain with random pushes](media/overview.gif)
+
+*The simulator behind the data: our model-based Go2 controller in MuJoCo, then training
+episodes on flat, rough, sloped and stair terrain with random pushes.*
+
+Draft paper: [`paper/main.pdf`](paper/main.pdf). Full videos (MP4, open to download):
 [controller demo](media/controller_demo.mp4), [dataset episodes](media/dataset_episodes.mp4),
-[a world-model rollout](media/world_ep_100207.mp4).
+[a simulated pilot episode](media/world_ep_100207.mp4).
 
 ![The 128 futures of one fork state grouped by outcome, for the simulator and each model](paper/figs/fig3_example.png)
 
@@ -37,6 +42,11 @@ falls (16 early), CFM 18 and diffusion 12 (almost all late), C-NCM 46.*
   above use the fixed data.
 - More sampling steps help the flat models slowly: CFM reaches 0.83 and diffusion 0.77 at
   512 steps. C-NCM reaches 0.83 with 96 network passes and 0.97 with 192.
+- A better sampler closes about half of the gap, but not all of it. With Heun steps packed
+  near the noise end (about 127 passes), CFM reaches 0.83 [0.74, 0.92]; diffusion with 1024
+  DDIM steps reaches 0.79 [0.71, 0.88] (3 seeds each). Both stay below 1, the classifier is
+  still less biased than converged CFM (+0.09 [0.02, 0.17]), and C-NCM stays near 1.05
+  with any sampler.
 - C-NCM does not rank states better: the Brier difference to CFM is not significant, and
   isotonic recalibration of CFM on held-out data matches it.
 - The final test was pre-registered (`PREREG_v3.md`): H1 and H2 held, H3 and H4 did not.
