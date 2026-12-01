@@ -88,7 +88,7 @@ models/         world models, training, evaluation, statistics
   data.py         training windows and branch sets (refuses short post-fall tails)
   train.py, evaluate.py, v3_stats.py, fall_classifier.py
   *.sbatch        the exact cluster jobs behind each result
-paper/          LaTeX draft, figures, figure scripts, reading guide (LIT_REVIEW.md)
+paper/          figures, figure scripts and the result files behind them (paper/data/)
 results/        small local test outputs (main result files: paper/data/)
 PREREG.md       pre-registration of the first test (on the truncated data)
 PREREG_v3.md    pre-registration of the final test
@@ -133,6 +133,5 @@ python v3_stats.py                 # pre-registered statistics -> results/v3_sta
 
 cd ../paper
 python scripts/render_fork.py --gif figs/fork.gif   # Go2 renders and the GIF (re-simulated locally)
-python scripts/make_figs.py        # figures and the main table
-tectonic -X compile main.tex
+python scripts/make_figs.py        # figures
 ```
